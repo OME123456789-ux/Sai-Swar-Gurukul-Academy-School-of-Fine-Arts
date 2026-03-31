@@ -2514,6 +2514,125 @@ section#home {
     gap: 1.75rem;
 }
 
+/* Feedback Section */
+.feedback-section {
+    background: var(--bg-light);
+}
+
+.feedback-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.feedback-form-wrapper,
+.feedback-list-wrapper {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.1);
+    padding: 2rem;
+}
+
+.feedback-list-title {
+    margin-bottom: 1.25rem;
+    color: var(--text-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.feedback-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 1rem;
+    max-height: 460px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.feedback-item {
+    background: var(--bg-white);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 14px;
+    padding: 1.2rem;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.feedback-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+}
+
+.feedback-item-top {
+    display: flex;
+    gap: 0.95rem;
+    align-items: center;
+    margin-bottom: 0.65rem;
+}
+
+.feedback-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 1), rgba(249, 115, 22, 0.95));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.18);
+}
+
+.feedback-item-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.feedback-item-name {
+    margin: 0;
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.25;
+}
+
+.feedback-stars {
+    margin-top: 0.35rem;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.feedback-stars .star {
+    color: #f59e0b;
+    font-size: 0.95rem;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.feedback-item-text {
+    margin: 0;
+    color: var(--text-medium);
+    line-height: 1.7;
+    font-size: 0.98rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* show up to 4 lines to keep cards readable */
+    line-clamp: 4; /* fallback for linters/compatibility */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.feedback-empty {
+    margin: 0;
+    color: var(--text-medium);
+}
+
 /* Footer */
 .footer {
     background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
@@ -2681,6 +2800,14 @@ section#home {
 
     .contact-icon {
         font-size: 2rem;
+    }
+
+    .feedback-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-list {
+        grid-template-columns: 1fr;
     }
 
     .footer-content {

@@ -233,6 +233,64 @@ document.addEventListener('DOMContentLoaded', () => {
     const admissionForm = document.getElementById('admissionForm');
     const contactForm = document.getElementById('contactForm');
     const enquiryForm = document.getElementById('enquiryForm');
+    const feedbackForm = document.getElementById('feedbackForm');
+    const feedbackList = document.getElementById('feedbackList');
+    const apiBaseUrl = (window.API_BASE_URL || '').replace(/\/$/, '');
+
+    const renderFeedbackList = (feedbacks) => {
+        if (!feedbackList) return;
+
+        if (!Array.isArray(feedbacks) || feedbacks.length === 0) {
+            feedbackList.innerHTML = '<p class="feedback-empty">No feedback yet. Be the first one to share!</p>';
+            return;
+        }
+
+        feedbackList.innerHTML = feedbacks.map((item) => {
+            const safeName = String(item.name || '').replace(/[<>&"']/g, '');
+            const safeFeedback = String(item.feedback || '').replace(/[<>&"']/g, '');
+            const safeFeedbackHtml = safeFeedback.replace(/\n/g, '<br>');
+
+            const avatarLetter = (safeName.trim()[0] || '?').toUpperCase();
+            // UI-only stars (DB currently stores only name + feedback).
+            const stars = 5;
+            const safeFeedbackTitle = safeFeedback.replace(/\n/g, ' ').trim();
+            return `
+                <article class="feedback-item">
+                    <div class="feedback-item-top">
+                        <div class="feedback-avatar" aria-hidden="true">${avatarLetter}</div>
+                        <div class="feedback-item-main">
+                            <h4 class="feedback-item-name">${safeName}</h4>
+                            <div class="feedback-stars" aria-label="${stars} out of 5 stars">
+                                ${Array.from({ length: stars })
+                                    .map(() => '<span class="star">&#9733;</span>')
+                                    .join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <p class="feedback-item-text" title="${safeFeedbackTitle}">${safeFeedbackHtml}</p>
+                </article>
+            `;
+        }).join('');
+    };
+
+    const loadFeedbacks = async () => {
+        if (!feedbackList) return;
+        if (!apiBaseUrl) {
+            feedbackList.innerHTML = '<p class="feedback-empty">Feedback server URL is not configured.</p>';
+            return;
+        }
+
+        try {
+            const response = await fetch(`${apiBaseUrl}/api/feedbacks`);
+            if (!response.ok) {
+                throw new Error('Unable to load feedbacks');
+            }
+            const data = await response.json();
+            renderFeedbackList(data);
+        } catch (error) {
+            feedbackList.innerHTML = '<p class="feedback-empty">Could not load feedback right now.</p>';
+        }
+    };
 
     // Enquiry form: show extra textarea when "Other" is selected
     if (enquiryForm) {
@@ -296,6 +354,50 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log('Contact Form Data:', data);
         });
     }
+
+    if (feedbackForm) {
+        feedbackForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!apiBaseUrl) {
+                showNotification('Feedback server URL is not configured.', 'error');
+                return;
+            }
+
+            const formData = new FormData(feedbackForm);
+            const payload = {
+                name: String(formData.get('name') || '').trim(),
+                feedback: String(formData.get('feedback') || '').trim()
+            };
+
+            if (!payload.name || !payload.feedback) {
+                showNotification('Please enter both name and feedback.', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/api/feedbacks`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Submit failed');
+                }
+
+                showNotification('Thank you! Your feedback has been submitted.', 'success');
+                feedbackForm.reset();
+                await loadFeedbacks();
+            } catch (error) {
+                showNotification('Could not submit feedback. Please try again.', 'error');
+            }
+        });
+    }
+
+    loadFeedbacks();
 
     // Enquiry form now submits directly to Formspree via HTML form action/method.
     // Do not intercept with fetch; let the browser submit normally.

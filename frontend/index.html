@@ -51,6 +51,7 @@
                     <li><a href="#why-choose" class="nav-link">Why Choose Us</a></li>
                     <li><a href="#gallery" class="nav-link">Gallery</a></li>
                     <li><a href="#enquiry" class="nav-link">Enquiry</a></li>
+                    <li><a href="#feedback" class="nav-link">Feedback</a></li>
                 </ul>
                 <div class="hamburger" id="hamburger">
                     <span></span>
@@ -618,6 +619,39 @@
         </div>
     </section>
 
+    <!-- Feedback Section -->
+    <section id="feedback" class="feedback-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Feedback</h2>
+                <p class="section-subtitle">Share your experience with us</p>
+            </div>
+            <div class="feedback-layout">
+                <div class="feedback-form-wrapper">
+                    <form id="feedbackForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="feedbackName">Your Name</label>
+                            <input type="text" id="feedbackName" name="name" required placeholder="Enter your name" maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="feedbackMessage">Your Feedback</label>
+                            <textarea id="feedbackMessage" name="feedback" rows="4" required placeholder="Write your feedback" maxlength="1000"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <span>Submit Feedback</span>
+                        </button>
+                    </form>
+                </div>
+                <div class="feedback-list-wrapper">
+                    <h3 class="feedback-list-title">What People Are Saying</h3>
+                    <div id="feedbackList" class="feedback-list">
+                        <p class="feedback-empty">No feedback yet. Be the first one to share!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -633,6 +667,7 @@
                         <li><a href="#why-choose">Why Choose Us</a></li>
                         <li><a href="#gallery">Gallery</a></li>
                         <li><a href="#enquiry">Enquiry</a></li>
+                        <li><a href="#feedback">Feedback</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -648,9 +683,9 @@
         </div>
     </footer>
 
-    <!-- API Configuration: point frontend to Render backend -->
+    <!-- API Configuration: point frontend to local backend for testing -->
     <script>
-        window.API_BASE_URL = 'https://sri-sathya-sai-gurukul-academy.onrender.com';
+        window.API_BASE_URL = 'http://localhost:8080';
     </script>
     <script src="script.js"></script>
 </body>
